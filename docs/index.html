@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - To-Do Application</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">✓ TaskFlow</div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-task">Add Task</a>
+            <a href="#tasks">My Tasks</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome" id="dashboard">
+            <p class="subtitle">TASK MANAGEMENT SYSTEM</p>
+            <h1>Organize your day!</h1>
+            <p>Plan your tasks, track progress and stay productive.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>📋</span>
+                <h3>Total Tasks</h3>
+                <p id="total-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⏳</span>
+                <h3>Pending</h3>
+                <p id="pending-tasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span>✅</span>
+                <h3>Completed</h3>
+                <p id="completed-tasks">0</p>
+            </div>
+        </section>
+
+        <section class="panel" id="add-task">
+            <div class="section-heading">
+                <h2 id="form-heading">Add New Task</h2>
+                <p>Create a task and organize your work.</p>
+            </div>
+
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input type="text" id="task-title"
+                            placeholder="Enter task title"
+                            maxlength="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" required>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="date" id="task-due-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description"
+                            placeholder="Describe your task"
+                            maxlength="500" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        Add Task
+                    </button>
+
+                    <button type="button" id="cancel-edit"
+                        class="secondary-btn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel" id="tasks">
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <p>View and manage all your tasks.</p>
+            </div>
+
+            <div class="task-tools">
+                <input type="search" id="search-task"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks">
+
+                <select id="filter-status" aria-label="Filter tasks">
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div id="task-list" class="task-list">
+                <p class="empty-message">No tasks added yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h3>TaskFlow ✓</h3>
+        <p>Make every day more productive.</p>
+        <p>© 2026 TaskFlow. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
